@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LEE JUNHEE | 영상 기획 · 제작 · 편집 포트폴리오</title>
-  <meta name="description" content="IDEAS IN MOTION. 기획부터 연출, 편집, 모션그래픽까지. 완성 영상 6편과 제작 중인 모션 작업 1편.">
+  <meta name="description" content="IDEAS IN MOTION. 기획부터 연출, 편집, 모션그래픽까지. 완성 영상 7편.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="LEE JUNHEE | 영상 기획 · 제작 · 편집 포트폴리오">
-  <meta property="og:description" content="IDEAS IN MOTION. 기획부터 연출, 편집, 모션그래픽까지. 완성 영상 6편과 제작 중인 모션 작업 1편.">
+  <meta property="og:description" content="IDEAS IN MOTION. 기획부터 연출, 편집, 모션그래픽까지. 완성 영상 7편.">
   <meta property="og:image" content="https://bbutti79.github.io/Portfolio/assets/img/og-card.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=mobile-tools-1">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261130">
 </head>
 <body>
   <h1 class="sr-only">이준희 영상 기획·제작 포트폴리오</h1>
@@ -48,7 +48,7 @@
       </nav>
     </div>
     <!-- 편집 타임라인 눈금자: 스크롤 위치를 재생헤드와 타임코드로 보여줌(장식, 스크린리더에는 숨김) -->
-    <div class="ruler" aria-hidden="true"><span class="ruler-ticks"></span><span class="playhead"></span></div>
+    <div class="timeline-strip" aria-hidden="true"><div class="timeline-meta"><span>EDIT TIMELINE</span><span class="timeline-current">00 HOME</span></div><div class="ruler"><span class="playhead"></span><div class="timeline-clips"><span>HOME</span><span>ABOUT</span><span>WORKS</span><span>PROCESS</span><span>TOOLS</span><span>CONTACT</span></div></div></div>
   </header>
 
   <main id="main">
@@ -61,17 +61,17 @@
           </div>
           <h2 class="hero-title"><span class="w">IDEAS</span> <span class="w">IN</span><br><span class="w">MOTION</span><span class="period">.</span></h2>
           <p class="hero-kr">아이디어를 움직임으로, 이야기를 영상으로.</p>
-          <p class="hero-sub">기획부터 연출, 편집, 모션그래픽까지.</p>
+          <p class="hero-sub">기획의 경험을 바탕으로, 아이디어를 이야기와 영상으로 구체화합니다.</p>
           <div class="hero-cta">
             <a class="button" href="#works">VIEW WORKS <span aria-hidden="true">→</span></a>
             <a class="button button-ghost" href="work.html?id=work-1#mv-process">뮤직비디오 제작 과정 보기 <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <!-- 하이라이트 릴: 6종(MV · 키네틱 타이포 · 광고 · 일상 · 캠페인 · 브랜드 광고) 각 4초, 총 24초 무음 루프(assets/video/hero-reel.mp4). 챕터 시작 시간은 칩의 data-start(초) -->
+        <!-- 하이라이트 릴: 7종 각 4초, 총 28초 무음 루프(assets/video/hero-reel-7.mp4). 챕터 시작 시간은 칩의 data-start(초) -->
         <figure class="hero-visual reel" id="reel">
           <div class="reel-screen">
-            <video class="reel-video" id="reel-video" muted loop playsinline preload="metadata" poster="assets/img/hero-reel-poster.jpg" aria-label="작품 하이라이트 릴: 방구석 파이터의 비밀 순찰대 뮤직비디오, 키네틱 타이포, 크아아앙 30초 광고, Normal Weekend, 마음의 장마 캠페인, DALCRAIG 18 브랜드 광고">
-              <source src="assets/video/hero-reel.mp4" type="video/mp4">
+            <video class="reel-video" id="reel-video" muted loop playsinline preload="metadata" poster="assets/img/hero-reel-poster.jpg" aria-label="작품 하이라이트 릴: 방구석 파이터의 비밀 순찰대 뮤직비디오, 키네틱 타이포, 크아아앙 30초 광고, Normal Weekend, 마음의 장마 캠페인, DALCRAIG 18 브랜드 광고, 고양이 이모지 챌린지">
+              <source src="assets/video/hero-reel-7.mp4" type="video/mp4">
             </video>
             <span class="reel-tag" aria-hidden="true">CH 01 · MUSIC VIDEO</span>
             <span class="rec" aria-hidden="true"><i></i>REEL</span>
@@ -97,8 +97,9 @@
             <button class="chip" type="button" data-start="12" data-label="NORMAL WEEKEND">DAILY</button>
             <button class="chip" type="button" data-start="16" data-label="CAMPAIGN FILM">FILM</button>
             <button class="chip" type="button" data-start="20" data-label="DALCRAIG 18">BRAND</button>
+            <button class="chip" type="button" data-start="24" data-label="TREND SHORT">TREND SHORT</button>
           </div>
-          <figcaption><span>HIGHLIGHT REEL</span><span class="bar" aria-hidden="true">|</span>6 Films · 24s</figcaption>
+          <figcaption><span>HIGHLIGHT REEL</span><span class="bar" aria-hidden="true">|</span>7 Films · 28s</figcaption>
         </figure>
       </div>
     </section>
@@ -119,7 +120,7 @@
       <div class="container">
         <header class="section-head">
           <h2 class="section-title"><span class="no">02</span> <span class="name">SELECTED WORKS</span></h2>
-          <p class="section-meta">6 FILMS + 1 WIP</p>
+          <p class="section-meta">7 FILMS</p>
         </header>
         <div id="works-featured"></div>
         <ul id="works-grid" class="works-grid"></ul>
@@ -133,13 +134,20 @@
         <header class="section-head">
           <h2 class="section-title"><span class="no">03</span> <span class="name">PROCESS</span></h2>
         </header>
-        <figure class="process-visual">
-          <picture>
-            <source media="(max-width: 700px)" srcset="assets/img/process-m-03-fix.png" width="564" height="833">
-            <img src="assets/img/process-pc-03-fix.png" alt="PROCESS 대표 비주얼(디자인 시안): 아이디어가 영상이 되기까지, 기획·스토리보드·편집·최종 영상의 4단계" width="1144" height="434" loading="lazy">
-          </picture>
-          <a class="process-cta" href="work.html?id=work-1#mv-process" aria-label="제작 과정 보기: 방구석 파이터의 비밀 순찰대 상세 페이지로 이동"></a>
-        </figure>
+        <div class="process-case">
+          <div class="process-case-intro">
+            <p class="process-case-label">대표 프로젝트 · 방구석 파이터의 비밀 순찰대</p>
+            <h3>아이디어가 영상이 되기까지</h3>
+            <p>이야기 기획부터 장면 설계와 편집까지, 뮤직비디오가 완성된 과정을 소개합니다.</p>
+          </div>
+          <ol class="process-steps">
+            <li><img src="assets/img/mv-process/web/01_planning_document.jpg" alt="뮤직비디오 기획 문서" loading="lazy"><span>01</span><h4>기획</h4><p>이야기와 가사 방향 구상</p></li>
+            <li><img src="assets/img/mv-process/web/05_storyboard.jpg" alt="뮤직비디오 스토리보드" loading="lazy"><span>02</span><h4>스토리보드</h4><p>장면 구도와 컷 연결 설계</p></li>
+            <li><img src="assets/img/mv-process/web/08_premiere_edit_timeline.jpg" alt="Premiere Pro 편집 타임라인" loading="lazy"><span>03</span><h4>영상 제작·편집</h4><p>생성한 장면과 음악을 편집</p></li>
+            <li><img src="assets/img/mv-dog-pov.webp" alt="뮤직비디오 속 강아지들의 야간 순찰 장면" loading="lazy"><span>04</span><h4>완성 영상</h4><p>이야기를 하나의 영상으로 완성</p></li>
+          </ol>
+          <a class="button process-case-link" href="work.html?id=work-1#mv-process">뮤직비디오 제작 과정 보기 <span aria-hidden="true">→</span></a>
+        </div>
       </div>
     </section>
 
@@ -149,21 +157,21 @@
           <h2 id="ai-work-title" class="section-title"><span class="no">04</span> <span class="name">PRODUCTION TOOLS</span></h2>
         </header>
         <div class="tools-intro">
-          <div><p class="tools-intro-label">제작 자동화 도구</p><p>영상 제작을 돕는 도구와 자동화 작업</p></div>
+          <div><p class="tools-intro-label">제작 자동화 도구</p><p>반복 업무를 효율화해 제작 시간을 줄이고, 기획과 영상 완성에 더 집중할 수 있도록 작업 흐름을 설계했습니다.</p></div>
           <img src="assets/img/production-tools-banner.png" alt="" loading="lazy">
         </div>
         <ul class="ai-work-list">
           <li class="ai-work-card">
             <a class="ai-work-image" href="assets/img/automation/video-quality-report.png" target="_blank" rel="noopener" aria-label="영상 품질 검증 리포트 원본 크게 보기"><img src="assets/img/automation/video-quality-report.png" alt="영상 정보, 검수 상태, 자동 분석 타임라인과 주요 발견 항목이 표시된 영상 검증 리포트" loading="lazy"><span>원본 보기 ↗</span></a>
-            <div class="ai-work-body"><h3>영상 품질 검증 도구</h3><p>영상의 품질 항목을 자동 분석하고, 결과와 확인 지점을 타임라인으로 보여주는 검증 도구.</p><p class="ai-work-note">기준서: 방송 HD (-24 LKFS)</p></div>
+            <div class="ai-work-body"><h3>영상 품질 검증 도구</h3><p>완성 영상의 규격과 확인 지점을 체계적으로 살펴보기 위한 검증 도구. 분석 결과를 타임라인으로 정리해 확인이 필요한 구간을 찾는 데 활용.</p><p class="ai-work-note">검수 기준 중 하나: 방송 HD (-24 LKFS)</p></div>
           </li>
           <li class="ai-work-card">
             <a class="ai-work-image" href="assets/img/automation/production-studio.png" target="_blank" rel="noopener" aria-label="AI 작업 지시와 관리 화면 원본 크게 보기"><img src="assets/img/automation/production-studio.png" alt="프로젝트와 담당 AI를 선택하는 작업 지시, 일정과 진행 상태, 검토 항목이 표시된 제작실 화면" loading="lazy"><span>원본 보기 ↗</span></a>
-            <div class="ai-work-body"><h3>AI 작업 지시·관리 도구</h3><p>프로젝트와 담당 AI를 선택해 작업을 요청하고, 일정·진행 상태·검토 항목을 함께 관리하는 개인 제작 도구.</p></div>
+            <div class="ai-work-body"><h3>AI 작업 지시·관리 도구</h3><p>여러 제작 작업의 요청과 진행 상황을 정리하기 위한 개인 제작 관리 도구. 프로젝트별 일정과 검토 항목을 확인하며 작업 흐름 관리.</p></div>
           </li>
-          <li class="ai-work-card">
+          <li class="ai-work-card ai-work-card-secondary">
             <a class="ai-work-image" href="assets/img/automation/lecture-wiki.png" target="_blank" rel="noopener" aria-label="강의 전사파일 위키 화면 원본 크게 보기"><img src="assets/img/automation/lecture-wiki.png" alt="주제별 강의 문서와 강의 내용이 정리된 Obsidian 위키 화면" loading="lazy"><span>원본 보기 ↗</span></a>
-            <div class="ai-work-body"><h3>강의 전사파일 위키 자동화</h3><p>강의 전사파일을 바탕으로 Obsidian 위키 문서를 생성하고 정리하는 자동화.</p></div>
+            <div class="ai-work-body"><h3>강의 전사파일 위키 자동화</h3><p>영상 제작 교육에서 배운 내용을 주제별로 정리하고 다시 찾아보기 위한 강의 전사파일 위키 자동화.</p></div>
           </li>
         </ul>
       </div>
@@ -189,7 +197,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/works-data.js?v=ec99f81"></script>
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/works-data.js?v=20261130"></script>
+  <script src="assets/js/main.js?v=20261130"></script>
 </body>
 </html>

@@ -1059,3 +1059,69 @@ html.zoom-locked {
   .tools-col .tool-name { min-width: 0; font-size: .75rem; overflow-wrap: anywhere; }
   .tools-col:last-child .tool-item { flex-direction: column; justify-content: center; text-align: center; }
 }
+
+/* 대표 프로젝트의 실제 제작 과정 */
+.process-case { padding: clamp(22px, 4vw, 44px); background: var(--card); border: 1px solid var(--hair); border-radius: 12px; }
+.process-case-label { color: var(--accent-text); font-size: .82rem; font-weight: 800; }
+.process-case-intro h3 { margin: 8px 0; font-size: clamp(1.65rem, 3vw, 2.5rem); line-height: 1.2; }
+.process-case-intro > p:last-child { color: var(--text-2); }
+.process-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding: 0; margin: 28px 0; list-style: none; }
+.process-steps li { min-width: 0; }
+.process-steps img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 6px; border: 1px solid var(--hair); }
+.process-steps span { display: block; margin-top: 12px; color: var(--accent-text); font-family: var(--mono); font-size: .8rem; font-weight: 700; }
+.process-steps h4 { margin: 4px 0; font-size: 1.05rem; }
+.process-steps p { color: var(--text-2); font-size: .88rem; }
+.process-case-link { display: inline-flex; }
+
+@media (max-width: 700px) { .process-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; } }
+/* 편집 타임라인: 페이지의 현재 섹션을 재생 위치처럼 표시 */
+.timeline-strip { background: var(--paper); border-top: 1px solid var(--hair); }
+.timeline-meta { display: flex; justify-content: space-between; align-items: center; padding: 5px var(--gutter) 2px; color: var(--muted); font-family: var(--mono); font-size: .65rem; font-weight: 700; letter-spacing: .08em; }
+.timeline-current { color: var(--accent-text); }
+.timeline-strip .ruler { background: var(--paper); border-top: 0; }
+.timeline-clips { display: flex; gap: 2px; height: 7px; padding: 0 2px 2px; }
+.timeline-clips span { flex: 1; background: #c9beb0; border-radius: 1px; }
+.timeline-clips span:nth-child(2n) { background: #b7aa9b; }
+@media (max-width: 700px) { .timeline-meta { padding-top: 3px; font-size: .6rem; } .timeline-clips { height: 5px; } }
+/* 섹션 클립으로 구성한 페이지 타임라인 */
+.timeline-strip .ruler { height: 25px; overflow: hidden; border: 0; padding: 2px var(--gutter) 4px; }
+.timeline-strip .ruler-mark { display: none; }
+.timeline-strip .timeline-clips { height: 19px; padding: 0; gap: 3px; }
+.timeline-strip .timeline-clips span { display: flex; justify-content: center; align-items: center; min-width: 0; background: #d9cfc1; color: #534c44; font: 700 .58rem var(--mono); letter-spacing: .04em; }
+.timeline-strip .timeline-clips span:nth-child(2n) { background: #cfc3b5; }
+.timeline-strip .timeline-clips span.is-current { background: var(--accent-text); color: #fff; }
+.timeline-strip .playhead { z-index: 3; top: 0; bottom: 2px; width: 2px; background: #81281d; pointer-events: none; }
+.timeline-strip .playhead::before { border-top-color: #81281d; }
+@media (max-width: 700px) { .timeline-strip .ruler { height: 10px; padding-top: 1px; padding-bottom: 2px; } .timeline-strip .timeline-clips { height: 7px; gap: 2px; } .timeline-strip .timeline-clips span { font-size: 0; } .timeline-strip .playhead::before { display: none; } }
+/* 클립 경계와 재생 헤드는 같은 스크롤 비율을 사용 */
+.timeline-strip .ruler { padding-left: 0; padding-right: 0; }
+.timeline-strip .timeline-clips { position: absolute; inset: 2px 5px 4px 4px; display: block; }
+.timeline-strip .timeline-clips span { position: absolute; top: 0; bottom: 0; overflow: hidden; border-right: 3px solid var(--paper); }
+@media (max-width: 700px) { .timeline-strip .timeline-clips { inset: 1px 5px 2px 4px; } .timeline-strip .timeline-clips span { border-right-width: 2px; } }
+
+/* 구간 시작 마커: 이동하는 재생 헤드와 구분 */
+.timeline-strip .timeline-clips span:not(:first-child)::before { content: ""; position: absolute; z-index: 1; left: 1px; top: 0; width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid #62594e; }
+@media (max-width: 700px) { .timeline-strip .timeline-clips span:not(:first-child)::before { border-left-width: 2px; border-right-width: 2px; border-top-width: 3px; } }
+/* 하나의 영상 트랙 위에 섹션별 클립을 표현 */
+.timeline-track-label { display: inline-block; margin-left: 8px; padding: 0 4px; border: 1px solid #a99b8a; border-radius: 2px; color: var(--ink); font-size: .6rem; line-height: 1.35; }
+.timeline-strip .timeline-clips span { border: 1px solid #ab9c8b; border-right: 3px solid var(--paper); box-shadow: inset 0 2px rgba(255,255,255,.25); }
+.timeline-strip .timeline-clips span.is-current { border-color: #8f271b; border-right-color: var(--paper); }
+@media (max-width: 700px) { .timeline-track-label { margin-left: 5px; font-size: .55rem; } .timeline-strip .timeline-clips span { border-right-width: 2px; } }
+/* 첫 화면에서 브랜드 컬러를 명확하게 */
+.hero-title .w:first-child { color: var(--accent-text); }
+/* 모바일에서 경력과 교육은 필요할 때 펼치고 작품은 간결하게 */
+.about-history-toggle { display: none; }
+@media (max-width: 700px) {
+  .about-history-toggle { display: inline-flex; align-items: center; min-height: 44px; margin-top: 18px; padding: 0 14px; border: 1px solid var(--hair-strong); border-radius: 6px; background: var(--card); color: var(--ink); font: 700 .9rem var(--body); cursor: pointer; }
+  .about-history-toggle::after { content: "+"; margin-left: 12px; color: var(--accent-text); font-size: 1.2rem; }
+  .about-history-toggle[aria-expanded="true"]::after { content: "−"; }
+  .about-cols { display: none; }
+  .about-cols.is-open { display: grid; }
+  .works-section .works-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+  .works-section #works-grid .tile { padding: 8px 8px 12px; height: 100%; }
+  .works-section #works-grid .tile-head { display: block; }
+  .works-section #works-grid .tile-title { font-size: .95rem; line-height: 1.3; }
+  .works-section #works-grid .tile-title .no { font-size: .72rem; }
+  .works-section #works-grid .tile-more, .works-section #works-grid .tile-short, .works-section #works-grid .tile-slate { display: none; }
+  .works-section #works-grid .tile-tag { font-size: .65rem; overflow-wrap: anywhere; }
+}

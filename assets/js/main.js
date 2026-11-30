@@ -448,6 +448,18 @@
     });
     edu.appendChild(eduList);
     cols.appendChild(edu);
+    cols.id = "about-history";
+    var historyToggle = make("button", "about-history-toggle", "경력 및 교육 보기");
+    historyToggle.type = "button";
+    historyToggle.setAttribute("aria-controls", "about-history");
+    historyToggle.setAttribute("aria-expanded", "false");
+    historyToggle.addEventListener("click", function () {
+      var expanded = historyToggle.getAttribute("aria-expanded") === "true";
+      historyToggle.setAttribute("aria-expanded", String(!expanded));
+      historyToggle.textContent = expanded ? "경력 및 교육 보기" : "경력 및 교육 접기";
+      cols.classList.toggle("is-open", !expanded);
+    });
+    main.appendChild(historyToggle);
     main.appendChild(cols);
 
     layout.appendChild(main);
@@ -902,9 +914,9 @@
     var chapters = [];
     var ticking = false;
     var lastMax = -1;
-    var OFFSET = 90; /* 고정 헤더 높이만큼 */
 
-    ["home", "about", "works", "process", "production-tools", "contact"].forEach(function (id) {
+
+    if (!document.body.classList.contains("detail-page")) ["home", "about", "works", "process", "production-tools", "contact"].forEach(function (id) {
       var el = document.getElementById(id);
       if (!el) { return; }
       var navLink = $('.site-nav a[href="#' + id + '"]');
@@ -918,12 +930,45 @@
       chapters.push({ el: el, mark: mark, top: 0 });
     });
 
+    if (document.body.classList.contains("detail-page")) {
+      var track = $(".timeline-clips", ruler);
+      var article = $("#work-detail");
+      if (track && article && !article.hidden) {
+        track.textContent = "";
+        var targets = [{ el: article, label: "INTRO" }];
+        article.querySelectorAll(".video-block, .snapshot, .fields, .mv-process, .project-visual, #wd-compare:not([hidden]), #wd-docs:not([hidden])").forEach(function (el) {
+          var label = el.matches(".video-block") ? "VIDEO" : el.matches(".snapshot") ? "SNAPSHOT" : el.matches(".fields") ? "INFO" : el.matches(".mv-process") ? "PROCESS" : el.matches(".project-visual") ? (el.querySelector("h2") || {}).textContent || "VISUAL" : el.id === "wd-docs" ? "DOCS" : "RELATED";
+          targets.push({ el: el, label: label });
+        });
+        targets.forEach(function (entry, i) {
+          var mark = make("span", "ruler-mark");
+          mark.setAttribute("data-short", String(i + 1).padStart(2, "0"));
+          mark.appendChild(make("span", "ruler-mark-label", entry.label));
+          ruler.appendChild(mark);
+          track.appendChild(make("span", "", entry.label));
+          chapters.push({ el: entry.el, mark: mark, top: 0 });
+        });
+      }
+    }
     function layout(max) {
       chapters.forEach(function (c) {
-        c.top = c.el.getBoundingClientRect().top + (window.pageYOffset || 0) - OFFSET;
+        var header = $(".site-header");
+        var offset = header ? header.getBoundingClientRect().height : 0;
+        c.top = Math.max(0, c.el.getBoundingClientRect().top + (window.pageYOffset || 0) - offset);
+        if (c === chapters[0]) { c.top = 0; }
+        if (c === chapters[chapters.length - 1] && c.top >= max && max > 0) { c.top = Math.max(0, max - Math.min(c.el.offsetHeight, window.innerHeight) / 2); }
         var p = max > 0 ? Math.min(1, Math.max(0, c.top / max)) : 0;
         c.mark.style.left = (p * 100).toFixed(3) + "%";
         c.mark.classList.toggle("is-end", p > 0.9);
+      });
+    }
+    function layoutClips(max) {
+      var clips = ruler.querySelectorAll(".timeline-clips span");
+      chapters.forEach(function (c, i) {
+        var start = max > 0 ? Math.min(1, Math.max(0, c.top / max)) : 0;
+        var next = chapters[i + 1];
+        var end = next && max > 0 ? Math.min(1, Math.max(0, next.top / max)) : 1;
+        if (clips[i]) { clips[i].style.left = (start * 100) + "%"; clips[i].style.width = (Math.max(0, end - start) * 100) + "%"; }
       });
     }
     function update() {
@@ -935,11 +980,15 @@
       root.style.setProperty("--p", p.toFixed(4));
       ruler.style.setProperty("--p", p.toFixed(4));
       if (chapters.length) {
-        if (max !== lastMax) { layout(max); lastMax = max; }
+        layout(max); layoutClips(max); lastMax = max;
         var current = chapters[0];
         chapters.forEach(function (c) { if (c.top <= y + 1) { current = c; } });
         if (p >= 0.995) { current = chapters[chapters.length - 1]; }
         chapters.forEach(function (c) { c.mark.classList.toggle("is-current", c === current); });
+        var clips = ruler.querySelectorAll(".timeline-clips span");
+        Array.prototype.forEach.call(clips, function (clip, i) { clip.classList.toggle("is-current", chapters[i] === current); });
+        var label = $(".timeline-current");
+        if (label) { label.textContent = current.mark.getAttribute("data-short") + " " + $(".ruler-mark-label", current.mark).textContent; }
       }
     }
     window.addEventListener("scroll", function () {
@@ -1201,11 +1250,11 @@
 
   initNav();
   initReel();
-  initPlayhead();
   if ($("#works-grid")) { initScrollSpy(); }
   renderWorks();
   renderAbout();
   renderContact();
   renderDetail();
+  initPlayhead();
   initReveal();
 })();
