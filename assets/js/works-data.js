@@ -29,7 +29,8 @@ window.SITE_DATA = {
     ],
     /* 교육: 확인된 수강 기간·상태만 표기(미확인 날짜는 넣지 않음). status 는 보조 글씨 */
     education: [
-      { title: "영상 제작 교육", detail: "Photoshop · Illustrator · Premiere Pro · After Effects · Cinema 4D", status: "수강 중 · 2026.12 수료 예정" },
+      { title: "디지털 광고영상&숏폼 마케팅", detail: "생성형 AI · 영상 기획·제작 · 마케팅 데이터 분석", status: "수강 중" },
+      { title: "영상 제작 교육", detail: "Photoshop · Illustrator · Premiere Pro · After Effects · Cinema 4D", status: "수료 · 2026.12" },
       { title: "Claude 기반 업무자동화 과정", detail: "Claude를 활용한 업무자동화", status: "수강 완료 · 2026.11" },
       { title: "컴퓨터공학 전공", detail: "졸업" }
     ],
@@ -262,6 +263,48 @@ window.SITE_DATA = {
           ["기획·설계", "직접 기획 · 작업 방식에 맞춰 구조화한 자체 설계 스킬 활용"],
           ["편집·렌더링", "HyperFrames · FFmpeg"],
           ["검수", "자체 영상검증도구"]
+        ]
+      }]
+    }
+    ,{
+      id: "knowledge-incineration",
+      no: "08",
+      title: "쓰레기 소각",
+      tag: "KNOWLEDGE VIDEO",
+      short: "쓰레기 소각과 처리 과정을 살펴보는 지식영상",
+      thumbs: [{ src: "assets/img/knowledge-incineration.jpg", alt: "소각재를 실은 트럭과 다 태웠는데 문구가 담긴 썸네일", ai: "Codex · Gemini · Claude · Higgsfield · ElevenLabs", tools: "Python · FFmpeg" }],
+      parts: [{
+        video: { label: "완성 영상", url: "https://youtu.be/dD7ZKr8QDNs" },
+        fields: [
+          ["유형", "지식·정보 영상"],
+          ["길이", "약 4분 · 16:9"],
+          ["핵심 질문", "쓰레기를 태워도 왜 매립장이 필요할까?"],
+          ["기획 의도", "종량제봉투의 여정을 따라 소각 이후 처리와 매립의 역할을 설명 (영상 제작 자동화 고도화 테스트)"],
+          ["제작 포인트", "소각로 단면과 분리된 이미지 레이어를 활용해 열 회수·소각재 선별·매립 과정을 시각화"],
+          ["담당 역할", "제작 총괄 · 영상 제작 자동화 설계·고도화 · AI 협업 지시 및 결과 검토"],
+          ["AI · 소스", "Codex · Gemini · Claude · Higgsfield · ElevenLabs — AI 협업 및 나레이션 제작"],
+          ["후반 처리", "Python · FFmpeg — 영상 합성 및 렌더링"]
+        ]
+      }]
+    },
+    {
+      id: "knowledge-ondol",
+      no: "09",
+      title: "온돌",
+      tag: "KNOWLEDGE VIDEO",
+      short: "온돌의 구조와 원리를 살펴보는 지식영상",
+      thumbs: [{ src: "assets/img/knowledge-ondol.jpg", alt: "온돌 단면과 왜 하필 바닥일까 문구가 담긴 썸네일", ai: "Codex · Gemini · Claude · Higgsfield · ElevenLabs", tools: "Python · FFmpeg" }],
+      parts: [{
+        video: { label: "완성 영상", url: "https://youtu.be/AvqNqLPe5DU" },
+        fields: [
+          ["유형", "지식·정보 영상"],
+          ["길이", "약 4분 · 16:9"],
+          ["핵심 질문", "열은 위로 올라가는데, 왜 한국인은 바닥을 데웠을까?"],
+          ["기획 의도", "온돌의 구조와 열 전달을 다른 난방 방식 및 현대 바닥난방과 비교 (영상 제작 자동화 고도화 테스트)"],
+          ["제작 포인트", "온돌 단면과 난방 방식별 이미지를 활용해 구조와 차이를 시각적으로 설명"],
+          ["담당 역할", "제작 총괄 · 영상 제작 자동화 설계·고도화 · AI 협업 지시 및 결과 검토"],
+          ["AI · 소스", "Codex · Gemini · Claude · Higgsfield · ElevenLabs — AI 협업 및 나레이션 제작"],
+          ["후반 처리", "Python · FFmpeg — 영상 합성 및 렌더링"]
         ]
       }]
     }
