@@ -1,74 +1,187 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>작품 상세 | LEE JUNHEE</title>
-  <meta name="theme-color" content="#F5EEE3">
-  <script>document.documentElement.classList.add("js");</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261130-mobile">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>작품 상세 | 이준희 JUNHEE LEE</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="detail-page">
-  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
-
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="index.html#home"><strong>LEE JUNHEE</strong><span> / PORTFOLIO</span></a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
-        <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
-      </button>
-      <nav id="site-nav" class="site-nav" aria-labelledby="nav-heading">
-        <h2 id="nav-heading" class="sr-only">주 메뉴</h2>
-        <ul>
-          <li><a href="index.html#home">HOME</a></li>
-          <li><a href="index.html#about">ABOUT</a></li>
-          <li><a href="index.html#works" class="is-current">WORKS</a></li>
-          <li><a href="index.html#process">PROCESS</a></li>
-          <li><a href="index.html#production-tools">TOOLS</a></li>
-          <li><a href="index.html#contact">CONTACT</a></li>
-        </ul>
-      </nav>
+<body class="detail-body">
+  <!-- 최상단 편집 타임라인 룰러 -->
+  <div class="timeline-bar" id="timelineBar" aria-label="편집 타임라인 내비게이션">
+    <div class="timeline-inner">
+      <div class="timeline-meta">
+        <span class="tl-rec-dot"></span>
+        <span class="tl-label">WORK DETAIL</span>
+        <span class="tl-current" id="detailTlCurrent">LOADING...</span>
+      </div>
+      <div class="timeline-ruler">
+        <div class="timeline-playhead" id="timelinePlayhead" aria-hidden="true"></div>
+        <div class="timeline-clips" style="grid-template-columns: repeat(4, minmax(0, 1fr));">
+          <a href="#sec-screening" class="tl-clip is-active" data-clip="sec-screening">01 SCREENING</a>
+          <a href="#sec-thinking" class="tl-clip" data-clip="sec-thinking">02 THINKING</a>
+          <a href="#sec-process" class="tl-clip" data-clip="sec-process">03 PROCESS</a>
+          <a href="#sec-next" class="tl-clip" data-clip="sec-next">04 NEXT WORK</a>
+        </div>
+      </div>
     </div>
-    <div class="timeline-strip" aria-hidden="true"><div class="timeline-meta"><span>EDIT TIMELINE</span><span class="timeline-current">WORK DETAIL</span></div><div class="ruler"><span class="playhead"></span><div class="timeline-clips"><span class="is-current">WORK DETAIL</span></div></div></div>
+  </div>
+
+  <!-- 모바일 상단 헤더 -->
+  <header class="mobile-header">
+    <a href="index.html#works" class="mobile-brand">
+      <span class="pulse-dot"></span>
+      <span>← WORKS</span>
+    </a>
+    <div class="mobile-actions">
+      <a href="index.html" class="mobile-menu-btn">HOME</a>
+    </div>
   </header>
 
-  <main id="main" class="detail">
-    <div class="container">
-      <p class="breadcrumb"><a href="index.html#works">← WORKS로 돌아가기</a></p>
+  <div class="app-shell">
+    <!-- 좌측 스티키 사이드바 (메인 index.html과 100% 동일한 구조로 통일) -->
+    <aside class="sidebar" aria-label="메인 내비게이션">
+      <div class="sidebar-card">
+        <div class="sidebar-top">
+          <div class="status-pill">
+            <span class="pulse-dot"></span>
+            <span>SEOUL · <time id="krClock">--:--:--</time> KST</span>
+          </div>
+          <h1 class="sidebar-name"><a href="index.html">JUNHEE LEE</a></h1>
+          <p class="sidebar-role">AI VIDEO DIRECTOR &amp;<br />CREATIVE TECHNOLOGIST</p>
+        </div>
 
-      <article id="work-detail">
-        <p id="wd-no" class="detail-no"></p>
-        <h1 id="wd-title">작품</h1>
-        <div id="wd-parts"></div>
-        <section id="wd-compare" class="detail-block" hidden></section>
-        <section id="wd-docs" class="detail-block" hidden></section>
-      </article>
+        <nav class="sidebar-nav">
+          <a href="index.html#who-i-am" class="nav-link">
+            <span class="nav-num">00</span>
+            <span class="nav-text">WHO I AM</span>
+            <span class="nav-dot"></span>
+          </a>
+          <div class="nav-group-works">
+            <div class="nav-works-row">
+              <a href="index.html#works" class="nav-link is-active">
+                <span class="nav-num">01</span>
+                <span class="nav-text">SELECTED WORKS</span>
+              </a>
+              <button type="button" class="nav-sub-toggle" id="worksSubToggle" aria-expanded="true" aria-controls="detailSidebarList" aria-label="작품 상세 메뉴 접기">▾</button>
+            </div>
+            <ul class="sidebar-submenu" id="detailSidebarList"></ul>
+          </div>
+          <a href="index.html#system" class="nav-link">
+            <span class="nav-num">02</span>
+            <span class="nav-text">YOUTUBE &amp; SYSTEM</span>
+            <span class="nav-dot"></span>
+          </a>
+          <a href="index.html#toolkit" class="nav-link">
+            <span class="nav-num">03</span>
+            <span class="nav-text">TOOLKIT</span>
+            <span class="nav-dot"></span>
+          </a>
+          <a href="index.html#about" class="nav-link">
+            <span class="nav-num">04</span>
+            <span class="nav-text">ABOUT &amp; CONTACT</span>
+            <span class="nav-dot"></span>
+          </a>
+        </nav>
 
-      <div id="work-missing" hidden>
-        <h1>작품을 찾을 수 없습니다</h1>
-        <p>주소가 잘못되었거나 아직 등록되지 않은 작품입니다.</p>
+        <div class="sidebar-footer">
+          <div class="sidebar-signature-mini">WHAT IF? <span>→</span> OH! <span>→</span> ACTION! <span>→</span> TA-DA!</div>
+          <a href="index.html#about" class="btn-sidebar-contact">채용 · 면접 문의 →</a>
+        </div>
       </div>
+    </aside>
 
-      <noscript><p class="placeholder-note">작품 정보를 보려면 JavaScript가 필요합니다.</p></noscript>
+    <!-- 우측 메인 상세 콘텐츠 -->
+    <main class="main-content" id="detailMain">
+      <!-- 01 SCREENING (Dark Stage + 풀영상) -->
+      <section id="sec-screening" class="section-card dark-stage">
+        <div class="section-eyebrow">
+          <span class="eyebrow-code light" id="dMeta">01 / CASE STUDY</span>
+          <span class="eyebrow-tag dark-tag" id="dSpec">SPEC</span>
+        </div>
+        <h2 class="detail-hero-title" id="dTitle">작품 제목</h2>
+        <p class="detail-hero-summary" id="dSummary"></p>
 
-      <p class="detail-back"><a class="button" href="index.html#works">WORKS로 돌아가기</a></p>
-    </div>
-  </main>
+        <div class="detail-player-wrap" id="dPlayerWrap">
+          <iframe id="dYoutube" title="작품 풀영상" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen hidden></iframe>
+          <video id="dVideo" controls playsinline hidden></video>
+          <img id="dFallbackImg" alt="" hidden />
+        </div>
+      </section>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>LEE JUNHEE · PORTFOLIO</span>
-      <span>2026</span>
-    </div>
-  </footer>
+      <!-- 02 THINKING (3단 제작 사고력 + Before/After 비교 슬라이더) -->
+      <section id="sec-thinking" class="section-card paper-grid">
+        <div class="eyebrow-code">02 / DIRECTING THINKING</div>
+        <h3 class="section-title">기획 질문에서 직접 개입까지</h3>
 
-  <script src="assets/js/works-data.js?v=20261202"></script>
-  <script src="assets/js/main.js?v=20261130"></script>
+        <div class="detail-3col" id="dThinkingGrid">
+          <div class="d-think-card">
+            <span class="d-step">01 · WHAT IF? (기획 질문)</span>
+            <p id="dWhatIf"></p>
+          </div>
+          <div class="d-think-card">
+            <span class="d-step">02 · AI 도구 선택 판단</span>
+            <p id="dToolChoice"></p>
+          </div>
+          <div class="d-think-card">
+            <span class="d-step">03 · 직접 개입·검수 영역</span>
+            <p id="dHumanEdit"></p>
+          </div>
+        </div>
+
+        <!-- 작품 상세 스펙 & 크레딧 표 (과제 · 유형 · 로그라인 · 기획 의도 · 역할 · AI 소스 · 후반작업) -->
+        <div class="detail-spec-wrap" id="dSpecWrap" hidden>
+          <div class="eyebrow-code" style="margin-bottom: 12px;">PROJECT SPEC &amp; CREDITS</div>
+          <dl class="detail-spec-table" id="dSpecTable"></dl>
+        </div>
+
+        <!-- Before/After 비교 슬라이더 (데이터가 있는 작품만 노출) -->
+        <div class="detail-compare-box" id="dCompareBox" hidden>
+          <div class="compare-header dark-text">
+            <span id="dBeforeLabel">BEFORE</span>
+            <span class="mono-hint">슬라이더를 좌우로 움직여 비교하세요</span>
+            <span id="dAfterLabel">AFTER</span>
+          </div>
+          <div class="compare-stage">
+            <img id="dAfterImg" alt="최종 연출 컷" />
+            <div class="compare-before-layer" id="dBeforeLayer">
+              <img id="dBeforeImg" alt="기획 기준 프레임" />
+            </div>
+            <div class="compare-divider" id="dDivider">
+              <span class="compare-handle">◀ ▶</span>
+            </div>
+            <input type="range" id="dCompareRange" min="0" max="100" value="50" aria-label="전후 프레임 비교 슬라이더" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 PROCESS & ASSETS (제작 과정 갤러리 & 기획 문서) -->
+      <section id="sec-process" class="section-card" hidden>
+        <div class="eyebrow-code">03 / PRODUCTION PROCESS &amp; DOCS</div>
+        <h3 class="section-title" id="dProcessTitle">제작 과정 및 기획 자료</h3>
+        <div class="process-gallery" id="dProcessGallery"></div>
+        <div class="process-docs" id="dProcessDocs"></div>
+      </section>
+
+      <!-- 04 NEXT / PREV WORK -->
+      <section id="sec-next" class="section-card dark-stage detail-nav-card">
+        <a href="#" class="detail-nav-btn" id="dPrevBtn">
+          <span class="mono-label light">← PREV WORK</span>
+          <strong id="dPrevTitle">이전 작품</strong>
+        </a>
+        <a href="index.html#works" class="btn-secondary dark-outline">전체 목록</a>
+        <a href="#" class="detail-nav-btn align-right" id="dNextBtn">
+          <span class="mono-label light">NEXT WORK →</span>
+          <strong id="dNextTitle">다음 작품</strong>
+        </a>
+      </section>
+    </main>
+  </div>
+
+  <div class="red-cursor" id="redCursor" aria-hidden="true"></div>
+  <script src="works-data.js"></script>
+  <script src="work.js"></script>
 </body>
 </html>

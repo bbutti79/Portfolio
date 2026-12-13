@@ -1,204 +1,635 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LEE JUNHEE | 영상 기획 · 제작 · 편집 포트폴리오</title>
-  <meta name="description" content="IDEAS IN MOTION. 기획부터 연출, 편집, 모션그래픽까지. 완성 영상 9편.">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="LEE JUNHEE | 영상 기획 · 제작 · 편집 포트폴리오">
-  <meta property="og:description" content="IDEAS IN MOTION. 기획부터 연출, 편집, 모션그래픽까지. 완성 영상 9편.">
-  <meta property="og:image" content="https://bbutti79.github.io/Portfolio/assets/img/og-card.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="LEE JUNHEE 영상 포트폴리오 - IDEAS IN MOTION. 방구석 파이터의 비밀 순찰대 대표 장면">
-  <meta property="og:url" content="https://bbutti79.github.io/Portfolio/">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://bbutti79.github.io/Portfolio/assets/img/og-card.jpg">
-  <meta name="theme-color" content="#F5EEE3">
-  <script>document.documentElement.classList.add("js");</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261130-mobile">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>이준희 | AI Video Director & Creative Technologist</title>
+  <meta name="description" content="사용자를 읽던 기획자의 눈으로 시청자의 첫 3초를 설계하는 영상 기획·제작·편집자 이준희 포트폴리오." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <h1 class="sr-only">이준희 영상 기획·제작 포트폴리오</h1>
-  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
-
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#home"><strong>LEE JUNHEE</strong><span> / PORTFOLIO</span></a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기">
-        <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
-        <span class="nav-toggle-bar"></span>
-      </button>
-      <nav id="site-nav" class="site-nav" aria-labelledby="nav-heading">
-        <h2 id="nav-heading" class="sr-only">주 메뉴</h2>
-        <ul>
-          <li><a href="#home" class="is-current">HOME</a></li>
-          <li><a href="#about">ABOUT</a></li>
-          <li><a href="#works">WORKS</a></li>
-          <li><a href="#process">PROCESS</a></li>
-          <li><a href="#production-tools">TOOLS</a></li>
-          <li><a href="#contact">CONTACT</a></li>
-        </ul>
-      </nav>
+  <!-- 최상단 편집 타임라인 룰러 (강사 피드백 반영: 영상제작자 시그니처 상단 바) -->
+  <div class="timeline-bar" id="timelineBar" aria-label="편집 타임라인 내비게이션">
+    <div class="timeline-inner">
+      <div class="timeline-meta">
+        <span class="tl-rec-dot"></span>
+        <span class="tl-label">EDIT TIMELINE</span>
+        <span class="tl-current" id="timelineCurrent">00 WHO I AM</span>
+      </div>
+      <div class="timeline-ruler">
+        <div class="timeline-playhead" id="timelinePlayhead" aria-hidden="true"></div>
+        <div class="timeline-clips">
+          <a href="#who-i-am" class="tl-clip is-active" data-clip="who-i-am">00 WHO I AM</a>
+          <a href="#works" class="tl-clip" data-clip="works">01 WORKS</a>
+          <a href="#system" class="tl-clip" data-clip="system">02 SYSTEM</a>
+          <a href="#toolkit" class="tl-clip" data-clip="toolkit">03 TOOLKIT</a>
+          <a href="#about" class="tl-clip" data-clip="about">04 ABOUT</a>
+        </div>
+      </div>
     </div>
-    <!-- 편집 타임라인 눈금자: 스크롤 위치를 재생헤드와 타임코드로 보여줌(장식, 스크린리더에는 숨김) -->
-    <div class="timeline-strip" aria-hidden="true"><div class="timeline-meta"><span>EDIT TIMELINE</span><span class="timeline-current">00 HOME</span></div><div class="ruler"><span class="playhead"></span><div class="timeline-clips"><span>HOME</span><span>ABOUT</span><span>WORKS</span><span>PROCESS</span><span>TOOLS</span><span>CONTACT</span></div></div></div>
+  </div>
+  <!-- 모바일 상단 내비게이션 -->
+  <header class="mobile-header">
+    <a href="#who-i-am" class="mobile-brand">
+      <span class="pulse-dot"></span>
+      <span>JUNHEE LEE</span>
+    </a>
+    <div class="mobile-actions">
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="메뉴 열기" aria-expanded="false">MENU</button>
+    </div>
   </header>
 
-  <main id="main">
-    <!-- HERO: 문구는 확정안(2026-11-14), 키비주얼 이미지는 교체 가능(assets/img/hero.jpg) -->
-    <section id="home" class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="hero-meta">
-            <p class="eyebrow"><span class="dash" aria-hidden="true"></span>PLANNING · DIRECTING · EDITING · MOTION</p>
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="모바일 섹션 이동">
+    <a href="#who-i-am">00 WHO I AM</a>
+    <a href="#works">01 SELECTED WORKS</a>
+    <div class="mobile-sub-works" id="mobileWorksSubmenu"></div>
+    <a href="#system">02 SYSTEM &amp; DASHBOARD</a>
+    <a href="#toolkit">03 TOOLKIT</a>
+    <a href="#about">04 ABOUT &amp; CONTACT</a>
+  </nav>
+
+  <div class="app-shell">
+    <!-- 좌측 스티키 사이드바 (Slate + Archive) -->
+    <aside class="sidebar" aria-label="메인 내비게이션">
+      <div class="sidebar-card">
+        <div class="sidebar-top">
+          <div class="status-pill">
+            <span class="pulse-dot"></span>
+            <span>SEOUL · <time id="krClock">--:--:--</time> KST</span>
           </div>
-          <h2 class="hero-title"><span class="w">IDEAS</span> <span class="w">IN</span><br><span class="w">MOTION</span><span class="period">.</span></h2>
-          <p class="hero-kr">아이디어를 움직임으로, 이야기를 영상으로.</p>
-          <p class="hero-sub">기획의 경험을 바탕으로, 아이디어를 이야기와 영상으로 구체화합니다.</p>
-          <div class="hero-cta">
-            <a class="button" href="#works">VIEW WORKS <span aria-hidden="true">→</span></a>
-            <a class="button button-ghost" href="work.html?id=work-1#mv-process">뮤직비디오 제작 과정 보기 <span aria-hidden="true">↗</span></a>
-          </div>
+          <h1 class="sidebar-name">JUNHEE LEE</h1>
+          <p class="sidebar-role">AI VIDEO DIRECTOR &amp;<br />CREATIVE TECHNOLOGIST</p>
         </div>
-        <!-- 하이라이트 릴: 8종 각 4초, 총 32초 무음 루프(assets/video/hero-reel-8.mp4). 챕터 시작 시간은 칩의 data-start(초) -->
-        <figure class="hero-visual reel" id="reel">
-          <div class="reel-screen">
-            <video class="reel-video" id="reel-video" muted loop playsinline preload="metadata" poster="assets/img/hero-reel-poster.jpg" aria-label="작품 하이라이트 릴: 방구석 파이터의 비밀 순찰대 뮤직비디오, 키네틱 타이포, 크아아앙 30초 광고, Normal Weekend, 마음의 장마 캠페인, DALCRAIG 18 브랜드 광고, 고양이 이모지 챌린지, 쓰레기 소각 지식영상">
-              <source src="assets/video/hero-reel-8.mp4" type="video/mp4">
-            </video>
-            <span class="reel-tag" aria-hidden="true">CH 01 · MUSIC VIDEO</span>
-            <span class="rec" aria-hidden="true"><i></i>REEL</span>
-            <!-- 불러오는 중·버퍼링·불러오기 실패 안내(스크립트가 문구를 채움). 실패하면 포스터 위에 표시 -->
-            <div class="reel-notice">
-              <p class="reel-status" id="reel-status" role="status" aria-live="polite"></p>
-              <button class="reel-retry" type="button" id="reel-retry" hidden>다시 시도</button>
+
+        <nav class="sidebar-nav">
+          <a href="#who-i-am" class="nav-link is-active" data-spy="who-i-am">
+            <span class="nav-num">00</span>
+            <span class="nav-text">WHO I AM</span>
+            <span class="nav-dot"></span>
+          </a>
+          <div class="nav-group-works">
+            <div class="nav-works-row">
+              <a href="#works" class="nav-link" data-spy="works">
+                <span class="nav-num">01</span>
+                <span class="nav-text">SELECTED WORKS</span>
+              </a>
+              <button type="button" class="nav-sub-toggle" id="worksSubToggle" aria-expanded="false" aria-controls="sidebarWorksSubmenu" aria-label="작품 상세 메뉴 펼치기">▾</button>
+            </div>
+            <ul class="sidebar-submenu" id="sidebarWorksSubmenu" hidden></ul>
+          </div>
+          <a href="#system" class="nav-link" data-spy="system">
+            <span class="nav-num">02</span>
+            <span class="nav-text">YOUTUBE &amp; SYSTEM</span>
+            <span class="nav-dot"></span>
+          </a>
+          <a href="#toolkit" class="nav-link" data-spy="toolkit">
+            <span class="nav-num">03</span>
+            <span class="nav-text">TOOLKIT</span>
+            <span class="nav-dot"></span>
+          </a>
+          <a href="#about" class="nav-link" data-spy="about">
+            <span class="nav-num">04</span>
+            <span class="nav-text">ABOUT &amp; CONTACT</span>
+            <span class="nav-dot"></span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-signature-mini">WHAT IF? <span>→</span> OH! <span>→</span> ACTION! <span>→</span> TA-DA!</div>
+          <a href="#about" class="btn-sidebar-contact">채용 · 면접 문의 →</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 우측 메인 콘텐츠 -->
+    <main class="main-content">
+      <!-- ================================================================ -->
+      <!-- 00 WHO I AM (Hero — '이준희라는 사람' 주력 섹션)                      -->
+      <!-- ================================================================ -->
+      <section id="who-i-am" class="section-card paper-grid hero-section">
+        <div class="section-eyebrow">
+          <span class="eyebrow-code">00 / WHO I AM</span>
+          <span class="eyebrow-tag">PLANNER → AI VIDEO DIRECTOR → YOUTUBE OPERATOR</span>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="hero-director-chip">
+              <img id="heroPortrait" src="" alt="이준희 디렉터 프로필" />
+              <div class="director-meta">
+                <span class="director-tag">DIRECTOR · PLANNER</span>
+                <strong>이준희 (JUNHEE LEE)</strong>
+                <span class="director-sub">유튜브 지식 채널 운영(인포스낵) · AI 영상 디렉팅</span>
+              </div>
+            </div>
+            <h2 class="hero-headline" id="heroHeadline">
+              사용자를 읽던 기획자의 눈으로,<br />
+              시청자의 <span class="accent-red">첫 3초</span>를 설계합니다.
+            </h2>
+            <p class="hero-subcopy" id="heroSubcopy"></p>
+
+            <div class="hero-cta-row">
+              <a href="#works" class="btn-primary">대표작 보기 ↓</a>
+              <a href="#system" class="btn-secondary">유튜브 운영 · 자동화 보기</a>
             </div>
           </div>
-          <div class="player">
-            <button class="player-btn" type="button" id="reel-toggle" aria-label="일시정지">❚❚</button>
-            <!-- 재생 위치: 영상 정보를 읽기 전에는 비활성. 드래그·터치·방향키로 이동 -->
-            <div class="player-track">
-              <span class="player-fill" id="reel-fill" aria-hidden="true"></span>
-              <input class="player-range" id="reel-seek" type="range" min="0" max="0" step="any" value="0" disabled aria-label="하이라이트 릴 재생 위치">
+
+          <!-- 32초 쇼릴 플레이어 (하단 챕터 점프 + 재생/음소거/확대 통합) -->
+          <div class="hero-reel-wrap">
+            <div class="hero-reel-card">
+              <div class="reel-badge-top">
+                <span class="rec-dot"></span>
+                <span id="reelChapterLabel">01 MV · 00:00 / 00:32</span>
+              </div>
+              <video id="heroMiniVideo" muted loop playsinline autoplay preload="metadata"></video>
+              <div class="reel-controls-bar">
+                <button type="button" class="reel-ctrl-btn" id="reelPlayToggle" aria-label="재생 또는 일시정지">❚❚</button>
+                <button type="button" class="reel-ctrl-btn" id="reelMuteToggle" aria-label="음소거 전환">🔇</button>
+                <button type="button" class="reel-ctrl-btn" data-open-reel aria-label="전체 화면으로 보기">⛶</button>
+              </div>
             </div>
-            <span class="player-tc" id="reel-tc" aria-hidden="true">00:00:00:00</span>
+            <div class="reel-chapters" id="reelChapters" aria-label="쇼릴 구간 이동"></div>
           </div>
-          <div class="reel-chips" role="group" aria-label="챕터 이동">
-            <button class="chip is-on" type="button" data-start="0" data-label="MUSIC VIDEO">MV</button>
-            <button class="chip" type="button" data-start="4" data-label="KINETIC TYPOGRAPHY">TYPO</button>
-            <button class="chip" type="button" data-start="8" data-label="AD FILM 30s">AD</button>
-            <button class="chip" type="button" data-start="12" data-label="NORMAL WEEKEND">DAILY</button>
-            <button class="chip" type="button" data-start="16" data-label="CAMPAIGN FILM">FILM</button>
-            <button class="chip" type="button" data-start="20" data-label="DALCRAIG 18">BRAND</button>
-            <button class="chip" type="button" data-start="24" data-label="TREND SHORT">TREND SHORT</button>
-            <button class="chip" type="button" data-start="28" data-label="KNOWLEDGE">KNOWLEDGE</button>
+        </div>
+
+        <!-- 나를 정의하는 3축 정체성 -->
+        <div class="pillars-grid" id="pillarsGrid"></div>
+
+        <!-- 4단계 시그니처 인터랙티브 스텝퍼 (원본 SVG 패스 활용) -->
+        <div class="signature-box">
+          <div class="signature-header">
+            <span class="mono-label">MY CREATIVE FLOW · 4-STEP SIGNATURE</span>
+            <span class="mono-hint">아이콘을 클릭해 제작 방식을 확인하세요</span>
           </div>
-          <figcaption><span>HIGHLIGHT REEL</span><span class="bar" aria-hidden="true">|</span>8 Films · 32s</figcaption>
-        </figure>
-      </div>
-    </section>
 
-    <!-- 01 ABOUT: 내 소개를 맨 위(HERO 바로 아래)에 둠 (2026-11-19 면담 피드백) -->
-    <section id="about" class="section section-line">
-      <div class="container">
-        <header class="section-head">
-          <h2 class="section-title"><span class="no">01</span> <span class="name">ABOUT</span></h2>
-          <p class="section-meta" id="about-name"></p>
-        </header>
-        <div id="about-body"></div>
-      </div>
-    </section>
+          <div class="signature-steps" role="tablist" aria-label="4단계 제작 시그니처">
+            <button type="button" class="sig-btn is-active" data-step="0" role="tab" aria-selected="true">
+              <span class="sig-icon sig-q">
+                <svg viewBox="-110 -140 220 260" aria-hidden="true">
+                  <g transform="rotate(8)" fill="#D93629">
+                    <path d="M-80 -50C-79 -132 54 -147 81 -77C109 -4 35 8 24 43L-16 43C-25 -5 12 -23 29 -45C51 -81 -17 -93 -24 -47Z"/>
+                    <circle cy="83" r="25"/>
+                  </g>
+                </svg>
+              </span>
+              <span class="sig-label">WHAT IF?</span>
+            </button>
 
-    <!-- 02 WORKS: 호버하면 영상이 재생되는 타일 -->
-    <section id="works" class="section works-section">
-      <div class="container">
-        <header class="section-head">
-          <h2 class="section-title"><span class="no">02</span> <span class="name">SELECTED WORKS</span></h2>
-          <p class="section-meta">7 FILMS</p>
-        </header>
-        <div id="works-featured"></div>
-        <ul id="works-grid" class="works-grid"></ul>
-        <noscript><p class="placeholder-note">작품 목록을 보려면 JavaScript가 필요합니다.</p></noscript>
-      </div>
-    </section>
+            <span class="sig-arrow" aria-hidden="true">→</span>
 
-    <!-- 03 PROCESS: 공통 제목과 제작 과정 비주얼 -->
-    <section id="process" class="section process-section">
-      <div class="container">
-        <header class="section-head">
-          <h2 class="section-title"><span class="no">03</span> <span class="name">PROCESS</span></h2>
-        </header>
-        <div class="process-case">
-          <div class="process-case-intro">
-            <p class="process-case-label">대표 프로젝트 · 방구석 파이터의 비밀 순찰대</p>
-            <h3>아이디어가 영상이 되기까지</h3>
-            <p>이야기 기획부터 장면 설계와 편집까지, 뮤직비디오가 완성된 과정을 소개합니다.</p>
+            <button type="button" class="sig-btn" data-step="1" role="tab" aria-selected="false">
+              <span class="sig-icon sig-oh">
+                <svg viewBox="-130 -130 260 250" aria-hidden="true">
+                  <rect x="-101" y="-81" width="202" height="170" rx="61" fill="#88AABA"/>
+                  <g fill="#FFFCF5"><ellipse cx="-32" cy="-17" rx="26" ry="34"/><ellipse cx="30" cy="-17" rx="26" ry="34"/></g>
+                  <g fill="#202020"><ellipse cx="-21" cy="-20" rx="11" ry="16"/><ellipse cx="41" cy="-20" rx="11" ry="16"/><ellipse cx="14" cy="42" rx="13" ry="18"/></g>
+                  <path d="M-91 -99l-23 -18m50 6l-4 -24" stroke="#D93629" stroke-width="9" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="sig-label">OH!</span>
+            </button>
+
+            <span class="sig-arrow" aria-hidden="true">→</span>
+
+            <button type="button" class="sig-btn" data-step="2" role="tab" aria-selected="false">
+              <span class="sig-icon sig-action">
+                <svg viewBox="-130 -110 260 220" aria-hidden="true">
+                  <rect x="-103" y="-23" width="206" height="116" rx="18" fill="#202020"/>
+                  <g class="slate-arm" transform="rotate(-14 -100 -26)">
+                    <rect x="-103" y="-61" width="206" height="35" rx="8" fill="#202020"/>
+                    <path d="M-73 -59l-22 31h22l22 -31zm56 0l-22 31h22l22 -31zm56 0l-22 31h22l22 -31z" fill="#F5F2EB"/>
+                  </g>
+                  <path d="M-82 12h164M-82 45h164M-28 13v30M29 13v30" fill="none" stroke="#F5F2EB" stroke-width="4"/>
+                  <circle cx="-87" cy="-10" r="5" fill="#D8AC72"/>
+                </svg>
+              </span>
+              <span class="sig-label">ACTION!</span>
+            </button>
+
+            <span class="sig-arrow" aria-hidden="true">→</span>
+
+            <button type="button" class="sig-btn" data-step="3" role="tab" aria-selected="false">
+              <span class="sig-icon sig-tada">
+                <svg viewBox="-145 -105 290 210" aria-hidden="true">
+                  <rect x="-131" y="-87" width="262" height="174" rx="19" fill="#202020"/>
+                  <rect x="-101" y="-66" width="202" height="132" rx="8" fill="#363238"/>
+                  <circle cx="1" cy="2" r="45" fill="#D93629"/>
+                  <path d="M-39 -16Q-128 42 -9 20Q110 -8 47 -17" fill="none" stroke="#D8AC72" stroke-width="9" stroke-linecap="round"/>
+                  <path d="M65 -59l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#F5F2EB"/>
+                  <rect x="-117" y="-62" width="9" height="16" rx="3" fill="#F5F2EB"/>
+                  <rect x="-117" y="-28" width="9" height="16" rx="3" fill="#F5F2EB"/>
+                  <rect x="-117" y="6" width="9" height="16" rx="3" fill="#F5F2EB"/>
+                  <rect x="-117" y="40" width="9" height="16" rx="3" fill="#F5F2EB"/>
+                  <rect x="111" y="-62" width="9" height="16" rx="3" fill="#F5F2EB"/>
+                  <rect x="111" y="-28" width="9" height="16" rx="3" fill="#F5F2EB"/>
+                  <rect x="111" y="6" width="9" height="16" rx="3" fill="#F5F2EB"/>
+                  <rect x="111" y="40" width="9" height="16" rx="3" fill="#F5F2EB"/>
+                </svg>
+              </span>
+              <span class="sig-label">TA-DA!</span>
+            </button>
           </div>
-          <ol class="process-steps">
-            <li><img src="assets/img/mv-process/web/01_planning_document.jpg" alt="뮤직비디오 기획 문서" loading="lazy"><span>01</span><h4>기획</h4><p>이야기와 가사 방향 구상</p></li>
-            <li><img src="assets/img/mv-process/web/05_storyboard.jpg" alt="뮤직비디오 스토리보드" loading="lazy"><span>02</span><h4>스토리보드</h4><p>장면 구도와 컷 연결 설계</p></li>
-            <li><img src="assets/img/mv-process/web/08_premiere_edit_timeline.jpg" alt="Premiere Pro 편집 타임라인" loading="lazy"><span>03</span><h4>영상 제작·편집</h4><p>생성한 장면과 음악을 편집</p></li>
-            <li><img src="assets/img/mv-dog-pov.webp" alt="뮤직비디오 속 강아지들의 야간 순찰 장면" loading="lazy"><span>04</span><h4>완성 영상</h4><p>이야기를 하나의 영상으로 완성</p></li>
-          </ol>
-          <a class="button process-case-link" href="work.html?id=work-1#mv-process">뮤직비디오 제작 과정 보기 <span aria-hidden="true">→</span></a>
+
+          <div class="signature-detail" id="signatureDetail"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- 01 SELECTED WORKS (다크 스크리닝 스테이지 + 모듈형 작품 틀)            -->
+      <!-- ================================================================ -->
+      <section id="works" class="section-card dark-stage">
+        <div class="section-header-row">
+          <div>
+            <div class="eyebrow-code light">01 / SELECTED WORKS</div>
+            <h2 class="section-title light">질문으로 시작해 직접 통제한 결과물</h2>
+          </div>
+          <p class="section-desc light">
+            카드에 마우스를 올리면 무음 프리뷰가 재생됩니다.<br />
+            클릭하면 <strong>기획 질문 · AI 판단 · 직접 개입</strong> 및 <strong>Before/After 비교</strong>를 볼 수 있습니다.
+          </p>
+        </div>
+
+        <!-- 대표작 4편 지그재그 그리드 (works-data.js 자동 렌더) -->
+        <div class="works-grid" id="featuredWorksGrid"></div>
+
+        <!-- 전체 아카이브 리스트 틀 (추후 작품 추릴 때 유연하게 사용) -->
+        <div class="archive-wrap">
+          <div class="archive-header">
+            <span class="mono-label light">ARCHIVE INDEX · 추가 작업물 (클릭해 미리보기)</span>
+          </div>
+          <ul class="archive-list" id="archiveWorksList"></ul>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- 02 YOUTUBE OPERATION & SYSTEM (4개 사례: 대시보드 2종 + 검증·자동화) -->
+      <!-- ================================================================ -->
+      <section id="system" class="section-card">
+        <div class="section-header-row">
+          <div>
+            <div class="eyebrow-code">02 / YOUTUBE OPERATION &amp; AUTOMATION</div>
+            <h2 class="section-title">유튜브 운영·대시보드·제작 자동화</h2>
+          </div>
+          <div class="tab-group" role="tablist" aria-label="시스템 탭 전환">
+            <button type="button" class="tab-btn is-active" data-sys-tab="dashboard" role="tab" aria-selected="true">
+              01 · 유튜브 채널 대시보드
+            </button>
+            <button type="button" class="tab-btn" data-sys-tab="studio" role="tab" aria-selected="false">
+              02 · 전체 운영 대시보드
+            </button>
+            <button type="button" class="tab-btn" data-sys-tab="pipeline" role="tab" aria-selected="false">
+              03 · 영상 검증 · 제작 자동화
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab 1: 유튜브 채널 대시보드 (INFOSNACK ANALYTICS DASHBOARD 복원) -->
+        <div class="sys-panel is-active" id="panel-dashboard" role="tabpanel">
+          <div class="dashboard-layout">
+            <div class="dashboard-story">
+              <div class="infosnack-brand-row">
+                <img src="./assets/infosnack-icon.png" alt="인포스낵 채널 아이콘" class="infosnack-icon" />
+                <span class="pill-red" style="margin:0;">YOUTUBE KNOWLEDGE CHANNEL</span>
+              </div>
+              <h3>유튜브 지식 채널 운영과 일일 성과 대시보드</h3>
+              <p>
+                유튜브 지식 채널(인포스낵)을 직접 기획·운영하며,
+                <strong>일일 데이터 수집 → 노출·클릭·지속률 분석 → 다음 영상 주제·훅 개선</strong>까지
+                하나의 운영 루프로 돌리고 있습니다.
+              </p>
+              <ul class="check-list">
+                <li><strong>일일 자동 수집</strong>: 채널·영상별 성과 데이터를 구글시트 및 대시보드로 자동 적재</li>
+                <li><strong>병목 진단</strong>: 썸네일/제목(CTR)과 초반 30초 이탈 구간을 분리해 원인 파악</li>
+                <li><strong>기획 피드백</strong>: 다음 지식영상의 훅 질문과 컷 템포에 실측 데이터 반영</li>
+              </ul>
+              <a href="https://www.youtube.com/@Sugar_Info-Snack" id="infosnackSysLink" target="_blank" rel="noopener" class="btn-infosnack">
+                <img src="./assets/infosnack-icon.png" alt="" />
+                <span>유튜브 지식 채널 [인포스낵] 보기 ↗</span>
+              </a>
+            </div>
+
+            <div class="dash-mockup" aria-label="인포스낵 채널 대시보드 인터페이스">
+              <div class="dash-topbar">
+                <span class="dash-dot"></span>
+                <span class="dash-title">INFOSNACK · CHANNEL ANALYTICS DASHBOARD</span>
+                <span class="dash-status">DAILY SYNC</span>
+              </div>
+              <div class="dash-metrics">
+                <div class="metric-box">
+                  <span class="m-label">TRACKING LOOP</span>
+                  <strong class="m-val">Daily Audit</strong>
+                  <span class="m-sub">자동 수집 · 리포트 생성</span>
+                </div>
+                <div class="metric-box">
+                  <span class="m-label">CONTENT FORMAT</span>
+                  <strong class="m-val">16:9 + Shorts</strong>
+                  <span class="m-sub">본편 → 파생 쇼츠 전개</span>
+                </div>
+                <div class="metric-box">
+                  <span class="m-label">DECISION BASIS</span>
+                  <strong class="m-val">CTR · Retention</strong>
+                  <span class="m-sub">초반 3초 훅 실험 추적</span>
+                </div>
+              </div>
+              <div class="dash-bars">
+                <div class="dash-bar-row">
+                  <span>01 주제·훅 검증</span>
+                  <div class="bar-track"><div class="bar-fill" style="width: 92%"></div></div>
+                </div>
+                <div class="dash-bar-row">
+                  <span>02 대본·팩트체크</span>
+                  <div class="bar-track"><div class="bar-fill" style="width: 86%"></div></div>
+                </div>
+                <div class="dash-bar-row">
+                  <span>03 제작·합성 자동화</span>
+                  <div class="bar-track"><div class="bar-fill" style="width: 78%"></div></div>
+                </div>
+                <div class="dash-bar-row">
+                  <span>04 발행·성과 분석</span>
+                  <div class="bar-track"><div class="bar-fill accent" style="width: 95%"></div></div>
+                </div>
+              </div>
+              <div class="dash-note">※ 실제 운영 중인 인포스낵 일일 분석 루프 구조를 시각화한 대시보드 모듈입니다.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: 전체 운영 대시보드 (실제 제작실 대시보드 화면) -->
+        <div class="sys-panel" id="panel-studio" role="tabpanel">
+          <div class="dashboard-layout">
+            <div class="dashboard-story">
+              <span class="pill-dark">PRODUCTION STUDIO DASHBOARD</span>
+              <h3>프로젝트·검수·일정을 한눈에 관리하는 전체 운영 대시보드</h3>
+              <p>
+                여러 영상 프로젝트가 동시에 돌아갈 때 생기는 누락과 버전 혼선을 막기 위해,
+                <strong>제작 현황·검수 상태·작업 우선순위</strong>를 한 화면에서 추적하는 개인 제작실 대시보드를 직접 구축해 운영 중입니다.
+              </p>
+              <ul class="check-list">
+                <li><strong>통합 현황판</strong>: 진행 중·검수 대기·완료 프로젝트를 상태별로 즉시 파악</li>
+                <li><strong>멀티 AI 인수인계</strong>: 중앙 동기화 기록과 연결해 작업 맥락 유실 방지</li>
+                <li><strong>우선순위 관리</strong>: 마감과 병목 단계를 시각화해 다음 작업을 빠르게 결정</li>
+              </ul>
+            </div>
+
+            <figure class="sys-shot-card">
+              <img src="./assets/img/automation/production-studio.png" alt="전체 운영 대시보드 실제 화면" loading="lazy" />
+              <figcaption>실제 적용 · 전체 운영 대시보드 (제작 현황 · 검수 · 작업 관리)</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Tab 2: 영상 검증 도구 + 지식영상 제작 자동화 구조 -->
+        <div class="sys-panel" id="panel-pipeline" role="tabpanel">
+          <div class="dashboard-layout" style="margin-bottom: 22px;">
+            <div class="pipeline-intro">
+              <span class="pill-dark">QC TOOL &amp; REUSABLE WORKFLOW</span>
+              <h3>재사용 가능한 영상 검증 도구와 지식영상 제작 자동화</h3>
+              <p>
+                제작·검수 절차를 매번 새로 하지 않고 <strong>재사용 가능한 단계</strong>로 구조화해 실제 작업에 적용했습니다.
+                <strong>③ 영상 검증 도구</strong>로 출력 품질을 자동 점검하고, <strong>④ 지식영상 제작 자동화</strong>로 대본·이미지·자막·합성 병목을 줄입니다.
+              </p>
+            </div>
+            <figure class="sys-shot-card">
+              <img src="./assets/img/automation/video-quality-report.png" alt="영상 검증 도구 리포트 실제 화면" loading="lazy" />
+              <figcaption>실제 적용 · 영상 검증 도구 (렌더 품질 · 사양 자동 점검 리포트)</figcaption>
+            </figure>
+          </div>
+          <div class="pipeline-steps">
+            <div class="pipe-card">
+              <span class="pipe-num">STEP 01</span>
+              <h4>기획·대본 분절</h4>
+              <p>질문 중심 대본을 장면 단위 타임라인으로 구조화</p>
+            </div>
+            <div class="pipe-card">
+              <span class="pipe-num">STEP 02</span>
+              <h4>단면 에셋 확보</h4>
+              <p>비교 설명에 필요한 이미지·키프레임 일괄 준비</p>
+            </div>
+            <div class="pipe-card">
+              <span class="pipe-num">STEP 03</span>
+              <h4>음성·자막 싱크</h4>
+              <p>내레이션 타임스탬프 추출 및 SRT 자막 정렬</p>
+            </div>
+            <div class="pipe-card">
+              <span class="pipe-num">STEP 04</span>
+              <h4>FFmpeg 자동 합성</h4>
+              <p>Python 스크립트로 저화질 시사본 자동 조립</p>
+            </div>
+            <div class="pipe-card highlight">
+              <span class="pipe-num">STEP 05</span>
+              <h4>검증·최종 컷</h4>
+              <p>영상 검증 도구 QC 후 호흡 보정 및 최종 출력</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- 03 CREATIVE TOOLKIT (2줄 양방향 마키 + 투입 기준 인스펙터)             -->
+      <!-- ================================================================ -->
+      <section id="toolkit" class="section-card">
+        <div class="section-header-row">
+          <div>
+            <div class="eyebrow-code">03 / CREATIVE TOOLKIT</div>
+            <h2 class="section-title">한 장면을 만들기 위해 조합하는 도구들</h2>
+          </div>
+          <p class="section-desc">도구 배지에 마우스를 올리거나 클릭하면 <strong>실제 투입 기준</strong>을 볼 수 있습니다.</p>
+        </div>
+
+        <div class="marquee-container">
+          <div class="marquee-track track-left" id="marqueeRow1"></div>
+          <div class="marquee-track track-right" id="marqueeRow2"></div>
+        </div>
+
+        <div class="tool-inspector" id="toolInspector">
+          <span class="inspector-prefix">TOOL INSPECTOR</span>
+          <span class="inspector-badge" id="inspectorRole">EDITING</span>
+          <strong class="inspector-name" id="inspectorName">Premiere Pro</strong>
+          <p class="inspector-desc" id="inspectorDesc">곡의 비트 마커에 맞춘 정밀 컷 편집과 전체 호흡 조율의 메인 툴입니다.</p>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- 04 ABOUT & CONTACT                                               -->
+      <!-- ================================================================ -->
+      <section id="about" class="section-card paper-grid">
+        <div class="eyebrow-code">04 / ABOUT &amp; CONTACT</div>
+        <div class="about-grid">
+          <div class="about-bio">
+            <h2 class="section-title">호기심으로 파고들고,<br />시스템으로 끝까지 완성합니다.</h2>
+            <p class="about-lead">
+              온라인 게임과 서비스를 기획하며 이용자 지표를 읽고 우선순위를 정해 왔습니다.
+              지금은 그 시선을 영상으로 옮겨, <strong>유머와 예상치 못한 반전</strong>이 담긴 이야기를
+              최신 AI 도구와 정통 편집툴, 그리고 직접 만든 자동화 시스템으로 구현합니다.
+            </p>
+
+            <details class="career-accordion">
+              <summary>경력 및 교육 이력 펼쳐보기</summary>
+              <div class="career-2row-list">
+                <div class="career-block">
+                  <strong>학력 · 전공</strong>
+                  <p>컴퓨터공학 전공 · 졸업</p>
+                </div>
+                <div class="career-block">
+                  <strong>이전 직무 · 경력 및 주요 업무</strong>
+                  <p>잼팟 고스톱파트 파트장(2016.06–2017.08) · 그라비티 네오싸이언 서비스 PM·기획팀장(2013.04–2016.06) · 아이톡시 포커 유료 상품 기획(2011.05–2012.02) · 엠게임 유료회원제·서비스 기획(2008.02–2011.04) · NHN 지표 관리·운영 툴 기획(2005.11–2007.11) · 편의점 운영 점주(2017.11–2022.06)</p>
+                </div>
+                <div class="career-block">
+                  <strong>학원 · 교육과정과 학습 분야</strong>
+                  <p>디지털 광고영상&amp;숏폼 마케팅 — 생성형 AI·영상 기획·제작·마케팅 데이터 분석(수강 중) / 영상 제작 교육 — Photoshop·Illustrator·Premiere Pro·After Effects·Cinema 4D(수료 · 2026.12)</p>
+                </div>
+                <div class="career-block">
+                  <strong>관련 수료 · 교육 이력</strong>
+                  <p>Claude 기반 업무자동화 과정 — Claude를 활용한 업무자동화(수강 완료 · 2026.11)</p>
+                </div>
+              </div>
+            </details>
+
+            <!-- 구직용 Contact 카드 -->
+            <div class="contact-card">
+              <span class="mono-label light">OPEN TO OPPORTUNITIES</span>
+              <h3>영상 기획·AI 디렉팅·편집 포지션으로<br />함께할 팀을 찾고 있습니다.</h3>
+              <p class="contact-sub">채용·면접 제안 및 프로젝트 문의</p>
+              <div class="email-row">
+                <a href="mailto:bbutti79@gmail.com" class="contact-email">bbutti79@gmail.com</a>
+                <button type="button" class="btn-copy-email" id="copyEmailBtn">이메일 복사</button>
+              </div>
+              <div class="contact-links">
+                <a href="https://www.youtube.com/@Sugar_Info-Snack" id="infosnackContactLink" target="_blank" rel="noopener" class="btn-infosnack dark">
+                  <img src="./assets/infosnack-icon.png" alt="" />
+                  <span>유튜브 [인포스낵] 채널 보기 ↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- 디렉터 뷰파인더 프로필 카드 (원본 2분할 이미지 고정) -->
+          <div class="director-frame-card" id="directorFrameCard">
+            <div class="vf-top">
+              <span class="vf-rec"><span class="rec-dot"></span> REC · 24FPS</span>
+              <span class="vf-mode">PLANNING × DIRECTING</span>
+            </div>
+            <div class="vf-photo-wrap">
+              <img id="aboutPortrait" src="" alt="이준희 디렉터 프로필 일러스트 (기획 및 영상제작 2분할)" />
+              <span class="vf-corner tl"></span>
+              <span class="vf-corner tr"></span>
+              <span class="vf-corner bl"></span>
+              <span class="vf-corner br"></span>
+            </div>
+            <div class="vf-bottom">
+              <strong>기획자의 시선과 영상 디렉터의 실행력</strong>
+              <span>LEFT: PLANNING &amp; DATA · RIGHT: AI VIDEO &amp; EDITING</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================================================================== -->
+  <!-- 작품 상세 3단 모달 + Before/After 키프레임 비교 슬라이더                 -->
+  <!-- ==================================================================== -->
+  <div class="modal-backdrop" id="workModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="closeWorkModal" aria-label="모달 닫기">✕</button>
+      <div class="modal-meta" id="modalMeta"></div>
+      <h3 class="modal-title" id="modalTitle"></h3>
+      <p class="modal-spec" id="modalSpec"></p>
+
+      <!-- 영상 보기 / Before·After 비교 전환 탭 (비교 데이터 있는 작품에 표시) -->
+      <div class="modal-mode-tabs" id="modalModeTabs" hidden>
+        <button type="button" class="modal-mode-btn is-active" data-modal-mode="video">▶ 영상 재생</button>
+        <button type="button" class="modal-mode-btn" data-modal-mode="compare">◀▶ Before / After 비교</button>
+      </div>
+
+      <!-- 팝업 영상 플레이어 (유튜브 풀영상 임베드 우선, 없으면 로컬 비디오) -->
+      <div class="modal-video-wrap" id="modalVideoWrap" hidden>
+        <iframe id="modalYoutubeFrame" title="작품 풀영상 플레이어" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen hidden></iframe>
+        <video id="modalVideoPlayer" controls playsinline hidden></video>
+      </div>
+
+      <!-- 비교 슬라이더 영역 (compare 데이터가 있는 작품에만 노출) -->
+      <div class="compare-wrap" id="modalCompareWrap" hidden>
+        <div class="compare-header">
+          <span id="compareBeforeLabel">BEFORE</span>
+          <span class="mono-hint">슬라이더를 좌우로 움직여 비교하세요</span>
+          <span id="compareAfterLabel">AFTER</span>
+        </div>
+        <div class="compare-stage" id="compareStage">
+          <img id="compareAfterImg" alt="최종 연출 컷" />
+          <div class="compare-before-layer" id="compareBeforeLayer">
+            <img id="compareBeforeImg" alt="기획 기준 프레임" />
+          </div>
+          <div class="compare-divider" id="compareDivider">
+            <span class="compare-handle">◀ ▶</span>
+          </div>
+          <input type="range" id="compareRange" min="0" max="100" value="50" aria-label="전후 프레임 비교 슬라이더" />
         </div>
       </div>
-    </section>
 
-    <section id="production-tools" class="section ai-work-section" aria-labelledby="ai-work-title">
-      <div class="container">
-        <header class="section-head">
-          <h2 id="ai-work-title" class="section-title"><span class="no">04</span> <span class="name">PRODUCTION TOOLS</span></h2>
-        </header>
-        <div class="tools-intro">
-          <div><p class="tools-intro-label">제작 자동화 도구</p><p>반복 업무를 효율화해 제작 시간을 줄이고, 기획과 영상 완성에 더 집중할 수 있도록 작업 흐름을 설계했습니다.</p></div>
-          <img src="assets/img/production-tools-banner.png" alt="" loading="lazy">
+      <!-- 일반 미디어 미리보기 (비교 슬라이더가 없을 때) -->
+      <div class="modal-media" id="modalMediaWrap" hidden>
+        <img id="modalThumbImg" alt="" />
+      </div>
+
+      <!-- 3단 제작 사고력 카드 -->
+      <div class="modal-3col">
+        <div class="m-card">
+          <span class="m-step">01 · WHAT IF? (기획 질문)</span>
+          <p id="modalWhatIf"></p>
         </div>
-        <ul class="ai-work-list">
-          <li class="ai-work-card">
-            <a class="ai-work-image" href="assets/img/automation/video-quality-report.png" target="_blank" rel="noopener" aria-label="영상 품질 검증 리포트 원본 크게 보기"><img src="assets/img/automation/video-quality-report.png" alt="영상 정보, 검수 상태, 자동 분석 타임라인과 주요 발견 항목이 표시된 영상 검증 리포트" loading="lazy"><span>원본 보기 ↗</span></a>
-            <div class="ai-work-body"><h3>영상 품질 검증 도구</h3><p>완성 영상의 규격과 확인 지점을 체계적으로 살펴보기 위한 검증 도구. 분석 결과를 타임라인으로 정리해 확인이 필요한 구간을 찾는 데 활용.</p><p class="ai-work-note">검수 기준 중 하나: 방송 HD (-24 LKFS)</p></div>
-          </li>
-          <li class="ai-work-card">
-            <a class="ai-work-image" href="assets/img/automation/production-studio.png" target="_blank" rel="noopener" aria-label="AI 작업 지시와 관리 화면 원본 크게 보기"><img src="assets/img/automation/production-studio.png" alt="프로젝트와 담당 AI를 선택하는 작업 지시, 일정과 진행 상태, 검토 항목이 표시된 제작실 화면" loading="lazy"><span>원본 보기 ↗</span></a>
-            <div class="ai-work-body"><h3>AI 작업 지시·관리 도구</h3><p>여러 제작 작업의 요청과 진행 상황을 정리하기 위한 개인 제작 관리 도구. 프로젝트별 일정과 검토 항목을 확인하며 작업 흐름 관리.</p></div>
-          </li>
-          <li class="ai-work-card ai-work-card-secondary">
-            <a class="ai-work-image" href="assets/img/automation/lecture-wiki.png" target="_blank" rel="noopener" aria-label="강의 전사파일 위키 화면 원본 크게 보기"><img src="assets/img/automation/lecture-wiki.png" alt="주제별 강의 문서와 강의 내용이 정리된 Obsidian 위키 화면" loading="lazy"><span>원본 보기 ↗</span></a>
-            <div class="ai-work-body"><h3>강의 전사파일 위키 자동화</h3><p>영상 제작 교육에서 배운 내용을 주제별로 정리하고 다시 찾아보기 위한 강의 전사파일 위키 자동화.</p></div>
-          </li>
-        </ul>
+        <div class="m-card">
+          <span class="m-step">02 · AI 도구 선택 판단</span>
+          <p id="modalToolChoice"></p>
+        </div>
+        <div class="m-card">
+          <span class="m-step">03 · 직접 개입·검수 영역</span>
+          <p id="modalHumanEdit"></p>
+        </div>
       </div>
-    </section>
 
-    <!-- 05 CONTACT -->
-    <section id="contact" class="section section-line">
-      <div class="container">
-        <header class="section-head">
-          <h2 class="section-title"><span class="no">05</span> <span class="name">CONTACT</span></h2>
-        </header>
-        <p class="contact-big">함께 만들 영상, <em>기획부터</em>.</p>
-        <p class="contact-sub">채용 제안 · 협업 문의</p>
-        <div id="contact-body"></div>
+      <div class="modal-footer">
+        <a href="#" id="modalExternalLink" class="btn-primary">상세 페이지 열기 →</a>
       </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>LEE JUNHEE · PORTFOLIO</span>
-      <span>2026</span>
     </div>
-  </footer>
+  </div>
 
-  <script src="assets/js/works-data.js?v=20261202"></script>
-  <script src="assets/js/main.js?v=20261130"></script>
+  <!-- ==================================================================== -->
+  <!-- 추가 작업물 컴팩트 팝업 모달                                           -->
+  <!-- ==================================================================== -->
+  <div class="modal-backdrop" id="archiveModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="archModalTitle">
+    <div class="modal-box archive-modal-box">
+      <button type="button" class="modal-close" id="closeArchiveModal" aria-label="팝업 닫기">✕</button>
+      <div class="modal-meta" id="archModalMeta"></div>
+      <h3 class="modal-title" id="archModalTitle"></h3>
+      <p class="modal-spec" id="archModalSpec"></p>
+      <div class="arch-modal-media">
+        <iframe id="archYoutubeFrame" title="추가 작업물 풀영상 플레이어" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen hidden></iframe>
+        <video id="archModalVideo" controls playsinline hidden></video>
+        <img id="archModalImg" alt="" />
+      </div>
+      <p class="arch-modal-summary" id="archModalSummary"></p>
+      <div class="modal-footer">
+        <a href="#" id="archModalLink" class="btn-primary">상세 페이지 열기 →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================================================================== -->
+  <!-- 32초 쇼릴 전체 화면 모달                                               -->
+  <!-- ==================================================================== -->
+  <div class="modal-backdrop" id="reelModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="32초 쇼릴 플레이어">
+    <div class="modal-box reel-modal-box">
+      <button type="button" class="modal-close" id="closeReelModal" aria-label="쇼릴 닫기">✕</button>
+      <div class="modal-meta">DIRECTOR’S SHOWREEL · 00:32</div>
+      <video id="reelFullVideo" controls playsinline></video>
+    </div>
+  </div>
+
+  <div class="red-cursor" id="redCursor" aria-hidden="true"></div>
+  <script src="works-data.js"></script>
+  <script src="main.js"></script>
 </body>
 </html>
