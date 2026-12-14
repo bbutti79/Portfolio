@@ -1733,7 +1733,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* Responsive (Tablet & Mobile <= 1024px / 680px)                             */
 /* -------------------------------------------------------------------------- */
 @media (max-width: 1024px) {
-  .timeline-bar { display: none; }
+  /* 모바일·태블릿: 모바일 헤더(56px) 아래에 편집 타임라인 바를 압축해서 고정 표시 */
+  .timeline-bar { top: 56px; z-index: 55; }
+  .timeline-inner { grid-template-columns: minmax(0, 1fr); padding: 3px 12px 5px; gap: 0; }
+  .timeline-meta { display: none; }
+  .timeline-ruler { padding-top: 7px; }
+  .timeline-clips { gap: 3px; }
+  .tl-clip { padding: 3px 2px; font-size: 9px; letter-spacing: -0.02em; }
+  .tl-extra { display: none; }
+  main > section[id], [id^="sec-"] { scroll-margin-top: 100px; }
   .red-cursor { display: none !important; }
   .app-shell { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 56px; gap: 20px; }
   .sidebar { display: none; }
@@ -1824,8 +1832,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .reel-badge-top { top: 8px; left: 8px; padding: 4px 8px; font-size: 10px; max-width: calc(100% - 16px); }
   .reel-controls-bar { bottom: 8px; right: 8px; gap: 4px; }
   .reel-ctrl-btn { padding: 5px 8px; font-size: 11px; }
-  .reel-chapters { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
-  .reel-chap-btn { padding: 7px 3px; font-size: 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .reel-chapters { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .reel-chap-btn { padding: 8px 3px; font-size: 9.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
   .pillars-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-bottom: 20px; }
   .pillar-item { padding: 15px; }
