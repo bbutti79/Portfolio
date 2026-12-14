@@ -433,6 +433,40 @@
     }
   });
 
+  // 모달 키보드 접근성: 열리면 닫기 버튼으로 포커스 이동, Tab은 모달 안에서만 순환, 닫히면 연 요소로 복귀
+  [workModal, archiveModal, reelModal].filter(Boolean).forEach((modal) => {
+    let opener = null;
+    const focusables = () => Array.from(
+      modal.querySelectorAll('button, a[href], input, select, textarea, iframe, video[controls], [tabindex]:not([tabindex="-1"])')
+    ).filter((el) => !el.hidden && !el.closest('[hidden]') && el.offsetParent !== null);
+
+    new MutationObserver(() => {
+      if (!modal.hidden) {
+        opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        const closeBtn = modal.querySelector('.modal-close');
+        if (closeBtn) closeBtn.focus();
+      } else if (opener && document.contains(opener)) {
+        opener.focus();
+        opener = null;
+      }
+    }).observe(modal, { attributes: true, attributeFilter: ['hidden'] });
+
+    modal.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab' || modal.hidden) return;
+      const items = focusables();
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+  });
+
   // 8. 02 SYSTEM 탭 전환 (인포스낵 대시보드 vs 영상 제작 파이프라인)
   const sysTabs = document.querySelectorAll('[data-sys-tab]');
   sysTabs.forEach((tab) => {
